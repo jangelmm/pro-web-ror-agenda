@@ -12,12 +12,12 @@ class ContactsController < ApplicationController
   end
 
   def create
-    @contact = Conctact.new(contact_params)
+    @contact = Contact.new(contact_params)
 
     if @contact.save
       redirect_to contacts_path, notice: "Contacto guardado"
     else
-      render :new, status: :unaprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 

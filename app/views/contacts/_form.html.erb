@@ -5,7 +5,7 @@
     <%# Si hay errores de validación, los mostramos aquí %>
     <% if contact.errors.any? %>
         <div class="error-box">
-            <% contact.erros.full_messages.each do |msg| %>
+            <% contact.errors.full_messages.each do |msg| %>
                 <p> <%= msg %></p>
             <% end %>
         </div>  

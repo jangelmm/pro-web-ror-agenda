@@ -17,5 +17,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :contacts
-  root "contats#index"
+  root "contacts#index"
 end
