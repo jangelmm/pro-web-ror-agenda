@@ -1,0 +1,31 @@
+<%# Este archivo se usa tanto en new como en edit %>
+
+<%= form_with model: contact do |f| %>
+
+    <%# Si hay errores de validación, los mostramos aquí %>
+    <% if contact.errors.any? %>
+        <div class="error-box">
+            <% contact.erros.full_messages.each do |msg| %>
+                <p> <%= msg %></p>
+            <% end %>
+        </div>  
+    <% end %>
+
+    <div class ="field">
+        <%= f.label :name, "Nombre" %>
+        <%= f.text_field :name, placeholder: "Ej: Ángel Martinez " %>
+    </div>
+
+    <div class ="field">
+        <%= f.label :phone, "Telefono" %>
+        <%= f.telephone_field :phone, placeholder: "Ej: 987654321" %>
+    </div>
+
+    <div class="field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, placeholder: "Ej: angel@example.org" %>
+    </div>
+
+    <%= f.submit contact.new_record? ? "Crear Contacto" : "Guardar Cambios" %>
+
+<% end %>

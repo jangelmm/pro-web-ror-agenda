@@ -1,2 +1,6 @@
-<h1>Contacts#edit</h1>
-<p>Find me in app/views/contacts/edit.html.erb</p>
+<h2>Editar: <%= @contact.name %></h2>
+
+<%= render "form", contact: @contact %>
+<%# El mismo partial, pero ahora @contact ya tiene datos%>
+
+<%= link_to "Cancelar", contact_path(@contact) %>

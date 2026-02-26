@@ -1,2 +1,7 @@
-<h1>Contacts#new</h1>
-<p>Find me in app/views/contacts/new.html.erb</p>
+<h2>Nuevo Contacto</h2>
+
+<%= render "form", contact: @contact %>
+<%# render "form" inserta el partial _form.html.erb %>
+
+<%= link_to "Cancelar", contacts_path %>
+
