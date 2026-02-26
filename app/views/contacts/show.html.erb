@@ -1,0 +1,26 @@
+<h2><%= @contact.name %></h2>
+
+<table>
+    <tr>
+        <th>Teléfono</th>
+        <td><%= @contact.phone %></td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td><%= @contact.email %></td>
+    </tr>
+
+    <tr>
+        <th>Creado</th>
+        <td><%= @contact.created_at.strftime("%d/%m%Y")%></td>
+    </tr>
+</table>
+
+<div>
+    <%= link_to "Editar", edit_contact_path(@contact) %>
+    <%= link_to "Eliminar", contact_path(@contact),
+        method: :delete,
+        data: {turbo_confirm: "¿Eliminar a #{@contact.name}?" } %>
+    <%= link_to "Volver a la lista", contacts_path %>
+</div>

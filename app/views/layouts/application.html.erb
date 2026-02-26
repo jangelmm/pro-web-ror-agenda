@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Agenda</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+ <body> 
+    <header>
+      <h1><%= link_to " Agenda ", contacts_path %></h1>
+      <%= link_to " + Nuevo Contacto", new_contact_path %>
+    </header>
+
+    <%# Mensaje de éxito o error %>
+    <% if notice %>
+      <div class="notice"><%= notice %></div>
+    <% end %>
+
+    <%= yield %>
+    <%# yield = "Aquí va el contenido de cada página " %>
+    
+ </body>
+</html>
