@@ -1,4 +1,17 @@
-<h2><%= @contact.name %></h2>
+<div class="header-contact">
+    <h2><%= @contact.name %></h2>
+
+    <div>
+        <%= link_to "Editar", edit_contact_path(@contact) %> 
+        <%= link_to "Eliminar", contact_path(@contact),
+            data: {
+                turbo_method: :delete,
+                turbo_confirm: "¿Seguro que quieres eliminar al contacto actual?"
+            }
+        %>
+        <%= link_to "Volver a la lista", contacts_path %>
+    </div>
+</div>
 
 <table>
     <tr>
@@ -17,10 +30,3 @@
     </tr>
 </table>
 
-<div>
-    <%= link_to "Editar", edit_contact_path(@contact) %>
-    <%= link_to "Eliminar", contact_path(@contact),
-        method: :delete,
-        data: {turbo_confirm: "¿Eliminar a #{@contact.name}?" } %>
-    <%= link_to "Volver a la lista", contacts_path %>
-</div>
